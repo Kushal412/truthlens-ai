@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="TruthLens AI checks news claims against fact-check reviews and current reporting, then brings together daily headlines.">
+  <title>TruthLens AI — Verify. Understand. Stay informed.</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="TruthLens AI home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>truthlens<span>.ai</span></strong><small>NEWS INTELLIGENCE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview" data-view="overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-link" href="#verify" data-view="verify"><span class="nav-icon">⌕</span> Verify a claim</a>
+        <a class="nav-link" href="#headlines" data-view="headlines"><span class="nav-icon">▤</span> Daily brief</a>
+        <a class="nav-link" href="#history" data-view="history"><span class="nav-icon">◷</span> Verification history</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-label">SYSTEM STATUS</div>
+        <div class="system-card">
+          <span class="status-dot"></span>
+          <div><strong id="system-status">Connecting</strong><small id="system-detail">Checking services</small></div>
+        </div>
+        <div class="sidebar-note">A careful reader is the final fact-checker. Always open the original sources.</div>
+        <div class="side-footer">TRUTHLENS AI <span>v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="overview">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="topbar-right">
+          <label class="sr-only" for="language-select">News language</label>
+          <select id="language-select" class="language-select" aria-label="News language">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ · Kannada</option>
+          </select>
+          <span class="today-label" id="today-label">TODAY</span><span class="avatar">TL</span>
+        </div>
+      </header>
+
+      <section class="hero-row">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> AI-POWERED NEWS INTELLIGENCE</div>
+          <h1>Know what's true.<br><span>Follow what matters.</span></h1>
+          <p class="hero-description">Check claims against available evidence and explore the stories shaping India and the world.</p>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="orbit-core"><span>✳</span></div><i class="orbit-dot dot-a"></i><i class="orbit-dot dot-b"></i><i class="orbit-dot dot-c"></i>
+          <div class="orbit-caption">SIGNAL <b>≠</b> TRUTH</div>
+        </div>
+      </section>
+
+      <section class="metrics-row" aria-label="Platform capabilities">
+        <div class="metric-card"><div class="metric-icon cyan">⌕</div><div><strong>Claim analysis</strong><small>ML pattern signal</small></div><span class="metric-arrow">↗</span></div>
+        <div class="metric-card"><div class="metric-icon violet">◎</div><div><strong>Evidence checks</strong><small>Fact-checks + reporting</small></div><span class="metric-arrow">↗</span></div>
+        <div class="metric-card"><div class="metric-icon amber">▤</div><div><strong>Daily headlines</strong><small>India + worldwide</small></div><span class="metric-arrow">↗</span></div>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel chat-panel" id="verify">
+          <div class="panel-heading">
+            <div><div class="section-kicker">YOUR RESEARCH ASSISTANT</div><h2>Ask TruthLens</h2></div>
+            <span class="ai-badge"><i></i> AI ASSISTANT</span>
+          </div>
+          <div class="chat-intro" id="chat-intro">
+            <div class="bot-avatar">✳</div>
+            <div><strong>Hi, I'm TruthLens.</strong><p>Paste a headline, article excerpt, or claim. I'll look for fact-check reviews and supporting or contradicting reporting.</p></div>
+          </div>
+          <div class="suggestions" id="suggestions">
+            <button class="suggestion" data-prompt="Is this claim verified: paste your news claim here?">⌕ <span>Verify a news claim</span></button>
+            <button class="suggestion" data-prompt="Show me today's India headlines">▤ <span>Today's India headlines</span></button>
+            <button class="suggestion" data-prompt="Show me the latest world news headlines">◎ <span>World news update</span></button>
+          </div>
+          <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+          <form class="chat-compose" id="chat-form">
+            <label class="sr-only" for="chat-input">Enter a news claim or ask for headlines</label>
+            <textarea id="chat-input" rows="2" maxlength="2500" placeholder="Paste a news claim or ask for today's headlines..."></textarea>
+            <div class="compose-tools">
+              <input id="news-image" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <button class="image-upload-button" type="button" id="upload-image-button" title="Upload a news screenshot">▧ <span>Check screenshot</span></button>
+              <span class="selected-image-name" id="selected-image-name">PNG, JPG or WEBP · max 8 MB</span>
+            </div>
+            <div class="compose-bottom"><span><span class="compose-lock">◇</span> Check claims with evidence, not assumptions</span><button class="send-button" type="submit" id="send-button"><span>Analyse</span><b>↑</b></button></div>
+          </form>
+          <div class="chat-footnote">Upload a screenshot to extract its text and check it against available evidence. Automated results can be wrong.</div>
+        </section>
+
+        <section class="panel headlines-panel" id="headlines">
+          <div class="panel-heading headlines-heading">
+            <div><div class="section-kicker">THE DAILY BRIEF</div><h2>Headlines <span class="live-pill"><i></i> LIVE FEED</span></h2></div>
+            <button class="icon-button" id="refresh-news" title="Refresh headlines" aria-label="Refresh headlines">↻</button>
+          </div>
+          <div class="region-tabs" role="group" aria-label="Choose news region">
+            <button class="region-tab active" data-region="india">India</button>
+            <button class="region-tab" data-region="world">World</button>
+          </div>
+          <div class="category-row" id="category-row">
+            <button class="category-chip active" data-category="all">All</button>
+            <button class="category-chip" data-category="technology">Tech</button>
+            <button class="category-chip" data-category="business">Business</button>
+            <button class="category-chip" data-category="sports">Sports</button>
+            <button class="category-chip" data-category="politics">Politics</button>
+            <button class="category-chip" data-category="health">Health</button>
+          </div>
+          <div class="news-meta"><span id="news-meta-text">Fetching latest stories</span><span id="news-count">—</span></div>
+          <div class="headline-list" id="headline-list"><div class="loading-state"><span class="loader"></span> Gathering headlines...</div></div>
+          <div class="news-footer"><span>Stories link to original publishers.</span><a href="#headlines" id="view-all-news">REFRESH FEED ↗</a></div>
+        </section>
+      </section>
+
+      <section class="panel result-panel hidden" id="result-panel">
+        <div class="panel-heading"><div><div class="section-kicker">VERIFICATION REPORT</div><h2>Evidence analysis</h2></div><span class="report-time" id="report-time"></span></div>
+        <div id="verification-result"></div>
+      </section>
+
+      <section class="panel history-panel hidden" id="history">
+        <div class="panel-heading"><div><div class="section-kicker">YOUR RECENT CHECKS</div><h2>Verification history</h2></div><button class="text-button" id="refresh-history">Refresh ↻</button></div>
+        <div id="history-list" class="history-list"><div class="loading-state">Loading history...</div></div>
+      </section>
+
+      <footer class="page-footer"><span>© <span id="year"></span> TRUTHLENS AI</span><span>VERIFY WITH EVIDENCE · THINK CRITICALLY · SHARE RESPONSIBLY</span></footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
